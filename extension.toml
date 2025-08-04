@@ -1,0 +1,11 @@
+id = "mpls"
+name = "MPLS"
+version = "0.0.1"
+schema_version = 1
+authors = ["Morten Hersson <mhersson@gmail.com>"]
+description = "Zed client for the Mardown Preview Language Server (MPLS)"
+repository = "https://github.com/mherssn/mpls-zed-client"
+
+[language_servers.mpls]
+name = "MPLS"
+languages = ["Markdown"]

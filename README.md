@@ -1,0 +1,10 @@
+# Zed client for MPLS
+
+> ⚠️ This is extension has limited functionality compared to using `mpls`
+> with other editors.
+>
+> The following limitations apply:
+>
+> - you can't set `--no-auto`, cause then there is no way to open the preview.
+> - if you change markdown file in Zed, you'll have to make an edit for the preview
+>   to get updated
