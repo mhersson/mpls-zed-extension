@@ -1,6 +1,6 @@
 use std::fs;
 use zed::LanguageServerId;
-use zed_extension_api::{self as zed, settings::LspSettings, Result};
+use zed_extension_api::{self as zed, serde_json, settings::LspSettings, Result};
 
 struct MPLSExtension {
     cached_binary_path: Option<String>,
@@ -77,6 +77,38 @@ impl zed::Extension for MPLSExtension {
             args: vec![],
             env: binary.environment.unwrap_or_default(),
         })
+    }
+
+    fn language_server_initialization_options(
+        &mut self,
+        _language_server_id: &LanguageServerId,
+        _worktree: &zed::Worktree,
+    ) -> Result<Option<serde_json::Value>> {
+        Ok(Some(serde_json::json!({
+            "documentSelector": [
+                {
+                    "language": "markdown",
+                    "scheme": "file"
+                }
+            ]
+        })))
+    }
+
+    fn language_server_workspace_configuration(
+        &mut self,
+        _language_server_id: &LanguageServerId,
+        _worktree: &zed::Worktree,
+    ) -> Result<Option<serde_json::Value>> {
+        Ok(Some(serde_json::json!({
+            "mpls": {
+                "documentSelector": [
+                    {
+                        "language": "markdown",
+                        "scheme": "file"
+                    }
+                ]
+            }
+        })))
     }
 }
 zed::register_extension!(MPLSExtension);

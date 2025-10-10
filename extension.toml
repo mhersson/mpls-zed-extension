@@ -1,6 +1,6 @@
 id = "mpls"
 name = "MPLS"
-version = "0.0.1"
+version = "0.0.2"
 schema_version = 1
 authors = ["Morten Hersson <mhersson@gmail.com>"]
 description = "Zed client for the Mardown Preview Language Server (MPLS)"
